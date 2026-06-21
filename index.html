@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Gentleman's Palette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1b19;
+    --parchment: #f7f3ec;
+    --parchment-dim: #efe9dd;
+    --brass: #b08d57;
+    --brass-light: #d4b483;
+    --navy: #2b3a55;
+    --clay: #c97b5c;
+    --line: rgba(28, 27, 25, 0.12);
+    --card-shadow: 0 1px 2px rgba(28,27,25,0.04), 0 8px 24px rgba(28,27,25,0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(28,27,25,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  ::selection { background: var(--brass-light); color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ---------- Header ---------- */
+
+  header {
+    padding: 72px 24px 48px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(176,141,87,0.06), transparent 60%);
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--brass);
+    vertical-align: middle;
+    margin: 0 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.02;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--brass);
+  }
+
+  .sub {
+    font-size: 16px;
+    color: rgba(28,27,25,0.62);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .count-row {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .count {
+    text-align: center;
+  }
+
+  .count .num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+  }
+
+  .count .lbl {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(28,27,25,0.5);
+  }
+
+  /* ---------- Search ---------- */
+
+  .search-wrap {
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 20px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .search-box svg { flex-shrink: 0; opacity: 0.45; }
+
+  .search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    color: var(--ink);
+  }
+
+  .search-box input::placeholder { color: rgba(28,27,25,0.38); }
+
+  /* ---------- Grid ---------- */
+
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 8px rgba(28,27,25,0.06), 0 16px 32px rgba(28,27,25,0.1);
+  }
+
+  .swatch-stage {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(180deg, #fbfaf7, #f1ede4);
+    overflow: hidden;
+  }
+
+  .swatch-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .id-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(28,27,25,0.55);
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(4px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    z-index: 2;
+  }
+
+  .card-body {
+    padding: 16px 18px 18px;
+    border-top: 1px solid var(--line);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tag-line {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .tag-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .tag-row .chip {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.12);
+    flex-shrink: 0;
+  }
+
+  .tag-row .role {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(28,27,25,0.42);
+    width: 52px;
+    flex-shrink: 0;
+  }
+
+  .tag-row .name {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .copy-btn {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--ink);
+    color: var(--parchment);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .copy-btn:hover { background: var(--clay); }
+  .copy-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .copy-btn.copied { background: #4a7a5e; }
+
+  .copy-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+    color: rgba(28,27,25,0.5);
+  }
+
+  .empty-state .em-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Lightbox ---------- */
+
+  .swatch-stage img { cursor: zoom-in; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 15, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 100;
+    padding: 40px 20px;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: min(480px, 90vw);
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .lightbox-caption {
+    color: var(--parchment);
+    font-size: 13px;
+    margin-top: 18px;
+    text-align: center;
+    opacity: 0.85;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: var(--parchment);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+  .lightbox-close:focus-visible { outline: 2px solid var(--brass-light); }
+
+  footer {
+    text-align: center;
+    padding: 36px 24px 56px;
+    font-size: 12px;
+    color: rgba(28,27,25,0.4);
+    border-top: 1px solid var(--line);
+  }
+
+  footer a { color: var(--brass); text-decoration: none; }
+
+  @media (max-width: 480px) {
+    header { padding: 56px 20px 36px; }
+    .count-row { gap: 28px; }
+    main { padding: 40px 16px 80px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Suit &amp; Shirt Reference</div>
+  <h1>The Gentleman's<br><em>Palette</em></h1>
+  <p class="sub">Every jacket, trouser, and shirt combination, laid out like a tailor's swatch book. Find the pairing, copy the description, done.</p>
+  <div class="count-row">
+    <div class="count"><span class="num">5</span><span class="lbl">Jackets</span></div>
+    <div class="count"><span class="num">5</span><span class="lbl">Trousers</span></div>
+    <div class="count"><span class="num">3</span><span class="lbl">Shirts</span></div>
+    <div class="count"><span class="num">75</span><span class="lbl">Combinations</span></div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="searchInput" type="text" placeholder="Search a color, e.g. &ldquo;navy&rdquo; or &ldquo;tan and white&rdquo;" />
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  All 75 jacket, trouser, and shirt combinations, shot and catalogued. Tap any photo to view it larger.
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+const combos = [{"id": 1, "jacket": "Black", "trouser": "Black", "shirt": "White", "jacketHex": "#1c1b19", "trouserHex": "#1c1b19", "shirtHex": "#f7f3ec"}, {"id": 2, "jacket": "Black", "trouser": "Black", "shirt": "Powder Blue", "jacketHex": "#1c1b19", "trouserHex": "#1c1b19", "shirtHex": "#a9c4d4"}, {"id": 3, "jacket": "Black", "trouser": "Black", "shirt": "Cream", "jacketHex": "#1c1b19", "trouserHex": "#1c1b19", "shirtHex": "#efe6d2"}, {"id": 4, "jacket": "Black", "trouser": "Navy", "shirt": "White", "jacketHex": "#1c1b19", "trouserHex": "#22304a", "shirtHex": "#f7f3ec"}, {"id": 5, "jacket": "Black", "trouser": "Navy", "shirt": "Powder Blue", "jacketHex": "#1c1b19", "trouserHex": "#22304a", "shirtHex": "#a9c4d4"}, {"id": 6, "jacket": "Black", "trouser": "Navy", "shirt": "Cream", "jacketHex": "#1c1b19", "trouserHex": "#22304a", "shirtHex": "#efe6d2"}, {"id": 7, "jacket": "Black", "trouser": "Grey", "shirt": "White", "jacketHex": "#1c1b19", "trouserHex": "#7c7d7f", "shirtHex": "#f7f3ec"}, {"id": 8, "jacket": "Black", "trouser": "Grey", "shirt": "Powder Blue", "jacketHex": "#1c1b19", "trouserHex": "#7c7d7f", "shirtHex": "#a9c4d4"}, {"id": 9, "jacket": "Black", "trouser": "Grey", "shirt": "Cream", "jacketHex": "#1c1b19", "trouserHex": "#7c7d7f", "shirtHex": "#efe6d2"}, {"id": 10, "jacket": "Black", "trouser": "Brown", "shirt": "White", "jacketHex": "#1c1b19", "trouserHex": "#5b4233", "shirtHex": "#f7f3ec"}, {"id": 11, "jacket": "Black", "trouser": "Brown", "shirt": "Powder Blue", "jacketHex": "#1c1b19", "trouserHex": "#5b4233", "shirtHex": "#a9c4d4"}, {"id": 12, "jacket": "Black", "trouser": "Brown", "shirt": "Cream", "jacketHex": "#1c1b19", "trouserHex": "#5b4233", "shirtHex": "#efe6d2"}, {"id": 13, "jacket": "Black", "trouser": "Tan", "shirt": "White", "jacketHex": "#1c1b19", "trouserHex": "#c4a572", "shirtHex": "#f7f3ec"}, {"id": 14, "jacket": "Black", "trouser": "Tan", "shirt": "Powder Blue", "jacketHex": "#1c1b19", "trouserHex": "#c4a572", "shirtHex": "#a9c4d4"}, {"id": 15, "jacket": "Black", "trouser": "Tan", "shirt": "Cream", "jacketHex": "#1c1b19", "trouserHex": "#c4a572", "shirtHex": "#efe6d2"}, {"id": 16, "jacket": "Navy", "trouser": "Black", "shirt": "White", "jacketHex": "#22304a", "trouserHex": "#1c1b19", "shirtHex": "#f7f3ec"}, {"id": 17, "jacket": "Navy", "trouser": "Black", "shirt": "Powder Blue", "jacketHex": "#22304a", "trouserHex": "#1c1b19", "shirtHex": "#a9c4d4"}, {"id": 18, "jacket": "Navy", "trouser": "Black", "shirt": "Cream", "jacketHex": "#22304a", "trouserHex": "#1c1b19", "shirtHex": "#efe6d2"}, {"id": 19, "jacket": "Navy", "trouser": "Navy", "shirt": "White", "jacketHex": "#22304a", "trouserHex": "#22304a", "shirtHex": "#f7f3ec"}, {"id": 20, "jacket": "Navy", "trouser": "Navy", "shirt": "Powder Blue", "jacketHex": "#22304a", "trouserHex": "#22304a", "shirtHex": "#a9c4d4"}, {"id": 21, "jacket": "Navy", "trouser": "Navy", "shirt": "Cream", "jacketHex": "#22304a", "trouserHex": "#22304a", "shirtHex": "#efe6d2"}, {"id": 22, "jacket": "Navy", "trouser": "Grey", "shirt": "White", "jacketHex": "#22304a", "trouserHex": "#7c7d7f", "shirtHex": "#f7f3ec"}, {"id": 23, "jacket": "Navy", "trouser": "Grey", "shirt": "Powder Blue", "jacketHex": "#22304a", "trouserHex": "#7c7d7f", "shirtHex": "#a9c4d4"}, {"id": 24, "jacket": "Navy", "trouser": "Grey", "shirt": "Cream", "jacketHex": "#22304a", "trouserHex": "#7c7d7f", "shirtHex": "#efe6d2"}, {"id": 25, "jacket": "Navy", "trouser": "Brown", "shirt": "White", "jacketHex": "#22304a", "trouserHex": "#5b4233", "shirtHex": "#f7f3ec"}, {"id": 26, "jacket": "Navy", "trouser": "Brown", "shirt": "Powder Blue", "jacketHex": "#22304a", "trouserHex": "#5b4233", "shirtHex": "#a9c4d4"}, {"id": 27, "jacket": "Navy", "trouser": "Brown", "shirt": "Cream", "jacketHex": "#22304a", "trouserHex": "#5b4233", "shirtHex": "#efe6d2"}, {"id": 28, "jacket": "Navy", "trouser": "Tan", "shirt": "White", "jacketHex": "#22304a", "trouserHex": "#c4a572", "shirtHex": "#f7f3ec"}, {"id": 29, "jacket": "Navy", "trouser": "Tan", "shirt": "Powder Blue", "jacketHex": "#22304a", "trouserHex": "#c4a572", "shirtHex": "#a9c4d4"}, {"id": 30, "jacket": "Navy", "trouser": "Tan", "shirt": "Cream", "jacketHex": "#22304a", "trouserHex": "#c4a572", "shirtHex": "#efe6d2"}, {"id": 31, "jacket": "Grey", "trouser": "Black", "shirt": "White", "jacketHex": "#7c7d7f", "trouserHex": "#1c1b19", "shirtHex": "#f7f3ec"}, {"id": 32, "jacket": "Grey", "trouser": "Black", "shirt": "Powder Blue", "jacketHex": "#7c7d7f", "trouserHex": "#1c1b19", "shirtHex": "#a9c4d4"}, {"id": 33, "jacket": "Grey", "trouser": "Black", "shirt": "Cream", "jacketHex": "#7c7d7f", "trouserHex": "#1c1b19", "shirtHex": "#efe6d2"}, {"id": 34, "jacket": "Grey", "trouser": "Navy", "shirt": "White", "jacketHex": "#7c7d7f", "trouserHex": "#22304a", "shirtHex": "#f7f3ec"}, {"id": 35, "jacket": "Grey", "trouser": "Navy", "shirt": "Powder Blue", "jacketHex": "#7c7d7f", "trouserHex": "#22304a", "shirtHex": "#a9c4d4"}, {"id": 36, "jacket": "Grey", "trouser": "Navy", "shirt": "Cream", "jacketHex": "#7c7d7f", "trouserHex": "#22304a", "shirtHex": "#efe6d2"}, {"id": 37, "jacket": "Grey", "trouser": "Grey", "shirt": "White", "jacketHex": "#7c7d7f", "trouserHex": "#7c7d7f", "shirtHex": "#f7f3ec"}, {"id": 38, "jacket": "Grey", "trouser": "Grey", "shirt": "Powder Blue", "jacketHex": "#7c7d7f", "trouserHex": "#7c7d7f", "shirtHex": "#a9c4d4"}, {"id": 39, "jacket": "Grey", "trouser": "Grey", "shirt": "Cream", "jacketHex": "#7c7d7f", "trouserHex": "#7c7d7f", "shirtHex": "#efe6d2"}, {"id": 40, "jacket": "Grey", "trouser": "Brown", "shirt": "White", "jacketHex": "#7c7d7f", "trouserHex": "#5b4233", "shirtHex": "#f7f3ec"}, {"id": 41, "jacket": "Grey", "trouser": "Brown", "shirt": "Powder Blue", "jacketHex": "#7c7d7f", "trouserHex": "#5b4233", "shirtHex": "#a9c4d4"}, {"id": 42, "jacket": "Grey", "trouser": "Brown", "shirt": "Cream", "jacketHex": "#7c7d7f", "trouserHex": "#5b4233", "shirtHex": "#efe6d2"}, {"id": 43, "jacket": "Grey", "trouser": "Tan", "shirt": "White", "jacketHex": "#7c7d7f", "trouserHex": "#c4a572", "shirtHex": "#f7f3ec"}, {"id": 44, "jacket": "Grey", "trouser": "Tan", "shirt": "Powder Blue", "jacketHex": "#7c7d7f", "trouserHex": "#c4a572", "shirtHex": "#a9c4d4"}, {"id": 45, "jacket": "Grey", "trouser": "Tan", "shirt": "Cream", "jacketHex": "#7c7d7f", "trouserHex": "#c4a572", "shirtHex": "#efe6d2"}, {"id": 46, "jacket": "Brown", "trouser": "Black", "shirt": "White", "jacketHex": "#5b4233", "trouserHex": "#1c1b19", "shirtHex": "#f7f3ec"}, {"id": 47, "jacket": "Brown", "trouser": "Black", "shirt": "Powder Blue", "jacketHex": "#5b4233", "trouserHex": "#1c1b19", "shirtHex": "#a9c4d4"}, {"id": 48, "jacket": "Brown", "trouser": "Black", "shirt": "Cream", "jacketHex": "#5b4233", "trouserHex": "#1c1b19", "shirtHex": "#efe6d2"}, {"id": 49, "jacket": "Brown", "trouser": "Navy", "shirt": "White", "jacketHex": "#5b4233", "trouserHex": "#22304a", "shirtHex": "#f7f3ec"}, {"id": 50, "jacket": "Brown", "trouser": "Navy", "shirt": "Powder Blue", "jacketHex": "#5b4233", "trouserHex": "#22304a", "shirtHex": "#a9c4d4"}, {"id": 51, "jacket": "Brown", "trouser": "Navy", "shirt": "Cream", "jacketHex": "#5b4233", "trouserHex": "#22304a", "shirtHex": "#efe6d2"}, {"id": 52, "jacket": "Brown", "trouser": "Grey", "shirt": "White", "jacketHex": "#5b4233", "trouserHex": "#7c7d7f", "shirtHex": "#f7f3ec"}, {"id": 53, "jacket": "Brown", "trouser": "Grey", "shirt": "Powder Blue", "jacketHex": "#5b4233", "trouserHex": "#7c7d7f", "shirtHex": "#a9c4d4"}, {"id": 54, "jacket": "Brown", "trouser": "Grey", "shirt": "Cream", "jacketHex": "#5b4233", "trouserHex": "#7c7d7f", "shirtHex": "#efe6d2"}, {"id": 55, "jacket": "Brown", "trouser": "Brown", "shirt": "White", "jacketHex": "#5b4233", "trouserHex": "#5b4233", "shirtHex": "#f7f3ec"}, {"id": 56, "jacket": "Brown", "trouser": "Brown", "shirt": "Powder Blue", "jacketHex": "#5b4233", "trouserHex": "#5b4233", "shirtHex": "#a9c4d4"}, {"id": 57, "jacket": "Brown", "trouser": "Brown", "shirt": "Cream", "jacketHex": "#5b4233", "trouserHex": "#5b4233", "shirtHex": "#efe6d2"}, {"id": 58, "jacket": "Brown", "trouser": "Tan", "shirt": "White", "jacketHex": "#5b4233", "trouserHex": "#c4a572", "shirtHex": "#f7f3ec"}, {"id": 59, "jacket": "Brown", "trouser": "Tan", "shirt": "Powder Blue", "jacketHex": "#5b4233", "trouserHex": "#c4a572", "shirtHex": "#a9c4d4"}, {"id": 60, "jacket": "Brown", "trouser": "Tan", "shirt": "Cream", "jacketHex": "#5b4233", "trouserHex": "#c4a572", "shirtHex": "#efe6d2"}, {"id": 61, "jacket": "Tan", "trouser": "Black", "shirt": "White", "jacketHex": "#c4a572", "trouserHex": "#1c1b19", "shirtHex": "#f7f3ec"}, {"id": 62, "jacket": "Tan", "trouser": "Black", "shirt": "Powder Blue", "jacketHex": "#c4a572", "trouserHex": "#1c1b19", "shirtHex": "#a9c4d4"}, {"id": 63, "jacket": "Tan", "trouser": "Black", "shirt": "Cream", "jacketHex": "#c4a572", "trouserHex": "#1c1b19", "shirtHex": "#efe6d2"}, {"id": 64, "jacket": "Tan", "trouser": "Navy", "shirt": "White", "jacketHex": "#c4a572", "trouserHex": "#22304a", "shirtHex": "#f7f3ec"}, {"id": 65, "jacket": "Tan", "trouser": "Navy", "shirt": "Powder Blue", "jacketHex": "#c4a572", "trouserHex": "#22304a", "shirtHex": "#a9c4d4"}, {"id": 66, "jacket": "Tan", "trouser": "Navy", "shirt": "Cream", "jacketHex": "#c4a572", "trouserHex": "#22304a", "shirtHex": "#efe6d2"}, {"id": 67, "jacket": "Tan", "trouser": "Grey", "shirt": "White", "jacketHex": "#c4a572", "trouserHex": "#7c7d7f", "shirtHex": "#f7f3ec"}, {"id": 68, "jacket": "Tan", "trouser": "Grey", "shirt": "Powder Blue", "jacketHex": "#c4a572", "trouserHex": "#7c7d7f", "shirtHex": "#a9c4d4"}, {"id": 69, "jacket": "Tan", "trouser": "Grey", "shirt": "Cream", "jacketHex": "#c4a572", "trouserHex": "#7c7d7f", "shirtHex": "#efe6d2"}, {"id": 70, "jacket": "Tan", "trouser": "Brown", "shirt": "White", "jacketHex": "#c4a572", "trouserHex": "#5b4233", "shirtHex": "#f7f3ec"}, {"id": 71, "jacket": "Tan", "trouser": "Brown", "shirt": "Powder Blue", "jacketHex": "#c4a572", "trouserHex": "#5b4233", "shirtHex": "#a9c4d4"}, {"id": 72, "jacket": "Tan", "trouser": "Brown", "shirt": "Cream", "jacketHex": "#c4a572", "trouserHex": "#5b4233", "shirtHex": "#efe6d2"}, {"id": 73, "jacket": "Tan", "trouser": "Tan", "shirt": "White", "jacketHex": "#c4a572", "trouserHex": "#c4a572", "shirtHex": "#f7f3ec"}, {"id": 74, "jacket": "Tan", "trouser": "Tan", "shirt": "Powder Blue", "jacketHex": "#c4a572", "trouserHex": "#c4a572", "shirtHex": "#a9c4d4"}, {"id": 75, "jacket": "Tan", "trouser": "Tan", "shirt": "Cream", "jacketHex": "#c4a572", "trouserHex": "#c4a572", "shirtHex": "#efe6d2"}];
+
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('searchInput');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+function imageFor(c) {
+  return `images/suit_${String(c.id).padStart(2,'0')}.jpg`;
+}
+
+function promptFor(c) {
+  return `A photorealistic full-body headless male mannequin standing relaxed on a clean white cyclorama studio background, wearing a perfectly tailored ${c.jacket.toLowerCase()} suit jacket, ${c.trouser.toLowerCase()} suit trousers, and a crisp ${c.shirt.toLowerCase()} dress shirt with spread collar. Soft directional studio lighting, subtle fabric weave texture visible, sharp focus, professional menswear catalog photography, 8k, clean minimalist composition --ar 2:3 --style raw --s 250`;
+}
+
+function render(list) {
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="em-title">No matching combination</div>Try a single color name, like &ldquo;brown&rdquo; or &ldquo;cream&rdquo;.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => `
+    <div class="card" data-id="${c.id}">
+      <div class="swatch-stage">
+        <div class="id-tag">${String(c.id).padStart(2,'0')}</div>
+        <img src="${imageFor(c)}" alt="${c.jacket} jacket, ${c.trouser} trousers, ${c.shirt} shirt" loading="lazy" data-lightbox="${c.id}" />
+      </div>
+      <div class="card-body">
+        <div class="tag-line">
+          <div class="tag-row"><span class="role">Jacket</span><span class="chip" style="background:${c.jacketHex}"></span><span class="name">${c.jacket}</span></div>
+          <div class="tag-row"><span class="role">Trouser</span><span class="chip" style="background:${c.trouserHex}"></span><span class="name">${c.trouser}</span></div>
+          <div class="tag-row"><span class="role">Shirt</span><span class="chip" style="background:${c.shirtHex}"></span><span class="name">${c.shirt}</span></div>
+        </div>
+        <button class="copy-btn" data-id="${c.id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-label">Copy description</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id, 10);
+      const c = combos.find(x => x.id === id);
+      const text = `${c.jacket} suit jacket, ${c.trouser} trousers, ${c.shirt} shirt`;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = btn.querySelector('.copy-label');
+        const original = label.textContent;
+        btn.classList.add('copied');
+        label.textContent = 'Copied';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          label.textContent = original;
+        }, 1400);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-lightbox]').forEach(img => {
+    img.addEventListener('click', () => {
+      const id = parseInt(img.dataset.lightbox, 10);
+      openLightbox(id);
+    });
+  });
+}
+
+function openLightbox(id) {
+  const c = combos.find(x => x.id === id);
+  if (!c) return;
+  lightboxImg.src = imageFor(c);
+  lightboxImg.alt = `${c.jacket} jacket, ${c.trouser} trousers, ${c.shirt} shirt`;
+  lightboxCaption.textContent = `${String(c.id).padStart(2,'0')} — ${c.jacket} jacket, ${c.trouser} trousers, ${c.shirt} shirt`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+searchInput.addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) { render(combos); return; }
+  const terms = q.split(/\s+/).filter(Boolean);
+  const filtered = combos.filter(c => {
+    const hay = `${c.jacket} ${c.trouser} ${c.shirt}`.toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  render(filtered);
+});
+
+render(combos);
+</script>
+
+</body>
+</html>
